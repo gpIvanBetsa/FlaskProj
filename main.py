@@ -13,4 +13,4 @@ def about():
     return render_template('about.html')
 
 if __name__ == "__main__": #Проверка по имени файла
-    app.run(debug=True) #Вывод ошибок на страницу
+    app.run(debug=False) #Вывод ошибок на страницу
