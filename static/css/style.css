@@ -1,0 +1,156 @@
+html {
+	font-size: 16px;
+}
+
+body {
+	font-family: 'Lato', sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	color: rgb(19, 32, 65);
+	background-color: rgb(255, 255, 255);
+	min-width: 320px;
+	
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+section {
+	padding: 50px 0;
+}
+
+a {
+	color: rgb(19, 32, 65);
+}
+
+a:hover {
+	color: #555;
+}
+
+/* navbar */
+.navbar {
+	background-color: rgba(255, 255, 255, 0.37);
+	-webkit-backdrop-filter: saturate(180%) blur(20px);
+	backdrop-filter: saturate(180%) blur(20px);
+  }
+  .navbar a {
+	color: rgb(19, 32, 65);
+	transition: ease-in-out color .15s;
+  }
+  .navbar a:hover {
+	color: rgb(194, 22, 49);
+	text-decoration: none;
+  }
+  .navbar {
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	font-weight: 600;
+	text-transform: uppercase;
+  }
+
+  .navbar li a::after 
+{
+	content: '';
+	display: block;
+	width: 100%;
+	background-color: rgb(194, 22, 49);
+	height: 1px;
+	transition: all .9s;
+	transform: scale(0);
+}
+
+.navbar li a:hover::after {
+	transform: scale(1);
+}
+
+.navbar-toggler
+{
+	color: rgb(194, 22, 49);
+	size: 200%;
+	
+}
+
+.navbar-nav .dropdown-menu 
+{
+	right: auto;
+	left: auto;
+	background-color: rgba(255, 255, 255, 0.37);
+	-webkit-backdrop-filter: saturate(180%) blur(20px);
+	backdrop-filter: saturate(200%) blur(20px);
+	text-decoration: none;
+	animation: downOut 300ms ease-in-out forwards;
+	
+}
+
+@keyframes downOut {
+	0% {
+	   transform: translateZ(200px) transLateY(40px)
+   }
+   80% {
+	   transform: translateZ(-10px) transLateY(0px)
+   }
+   100% {
+	   transform: translateZ(0px) transLateY(0px)
+   }
+}
+
+h1
+{
+	text-transform: uppercase
+}
+    
+
+.dropdown-item
+{
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	font-weight:600;
+	transition: ease-in-out color .25s
+}
+.form-control
+{
+	background-color: rgba(255, 255, 255, 0.37);
+	font-family: 'Lato', sans-serif;
+	font-size: 20px;
+	font-weight:400;
+	
+}
+
+
+
+
+/* navbar */
+
+/* corousel */
+.corousel
+{
+	font-family: 'Lato', sans-serif;
+	font-size: 24px;
+	font-weight: 600;;
+}
+.modal-dialog {
+	background-color: rgb(19, 32, 65);
+}
+/* corousel */
+
+
+/* body */
+.cards_store
+{
+	background-color: rgb(19, 32, 65);
+}
+/* body */
+
+
+/* footer */
+footer
+{
+	font-family: 'Lato', sans-serif;
+	text-transform: uppercase;
+	color: rgb(194, 22, 49);
+	
+}
+/* footer */
+

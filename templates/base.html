@@ -8,61 +8,81 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/main.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
     <script src="https://kit.fontawesome.com/80ea271474.js" crossorigin="anonymous"></script>
+    <link type="Image/x-icon" href="{{ url_for('static', filename='/img/mini_logo.svg') }}" rel="icon">
     {% block  title %}{% endblock %}
 </head>
-        <header class="site-header">
-          <nav class="container d-flex flex-column flex-md-row justify-content-between">
-            <a class="py-2" href="#" aria-label="">
-            <img src="https://www.muiv.ru/local/templates/muiv/img/logo-muiv-mini.svg" alt="Logo" width="30" height="24">
+        <nav class="navbar navbar-expand-lg sticky-top py-1 px-5">
+          <div class="container-fluid d-flex justify-content-between">
+            <ul class="navbar-brand">
+            <a class="img nav-link my-1" href="/">
+              <img src="{{ url_for('static', filename='/img/logo.svg') }}" width="140" height="105">
             </a>
-            <a class="py-2 d-none d-md-inline-block" href="#">Pricing</a>
-            <a class="py-2 d-none d-md-inline-block" href="#">Cart</a>
-          </nav>
-        </header>
-        {% block body %}{% endblock %}
-        <footer class="container py-5">
-          <div class="row">
-            <div class="col-12 col-md">
-                <img src="https://www.muiv.ru/local/templates/muiv/img/logo-muiv-mini.svg" alt="Logo" width="30" height="24">
+            </ul>
+            <button class="navbar-toggler " type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="toggler-icon"><i class="fa-solid fa-bars"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav me-auto">
+                <li class="nav-item mx-auto">
+                  <a class="nav-link mx-2 text-center" data-bs-toggle="dropdown" href="#">Каталог <i class="px-1 fa-solid fa-caret-down"></i></a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/cloth">Одежда</a></li>
+                    <li><a class="dropdown-item" href="#">Аксессуары</a></li>
+                    <li><a class="dropdown-item" href="#">Концтовары</a></li>
+                    <li><a class="dropdown-item" href="#">Скидки</a></li>
+                  </ul>
+                </li>
+                <li class="nav-item mx-auto">
+                  <a class="nav-link mx-2" href="#">Оплата и доставка</a>
+                </li>
+                <li class="nav-item mx-auto">
+                  <a class="nav-link mx-2" href="#">Размеры</a>
+                </li>
+                <li class="nav-item mx-auto">
+                  <a class="nav-link mx-2" href="#">Контакты</a>
+                </li>
+                <li class="nav-item mx-auto">
+                  <a class="nav-link mx-2" href="/about">Об Университете</a>
+                </li>
+              </ul>
+              <form class="d-flex" role="search">
+                <input class="me-auto form-control" type="search" placeholder="Что вы ищите?" aria-label="search">
+                <button class="btn btn-outline-danger mx-1" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+              </form>
             </div>
-            <div class="col-6 col-md">
-              <h5>Features</h5>
+          </div>
+        </nav>
+        
+      {% block body %}
+      {% endblock %}
+        <footer class="container mx-1 py-5 mx-auto">
+          <div class="row py-5">
+            <div class="col-md-2">
+              <a href="#"><img src="{{ url_for('static', filename='/img/logo.svg') }}" class="img" width="140" height="80"></a>
+            </div>
+            <div class="col-6 col-md py-3">
+              <h5>О нас</h5>
               <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="#">Cool stuff</a></li>
-                <li><a class="link-secondary" href="#">Random feature</a></li>
-                <li><a class="link-secondary" href="#">Team feature</a></li>
-                <li><a class="link-secondary" href="#">Stuff for developers</a></li>
-                <li><a class="link-secondary" href="#">Another one</a></li>
-                <li><a class="link-secondary" href="#">Last time</a></li>
+                <li><a class="link-secondary" href="#">Об университете</a></li>
+                <li><a class="link-secondary" href="#">Доставка и оплата</a></li>
+                <li><a class="link-secondary" href="#">Контакты</a></li>
               </ul>
             </div>
-            <div class="col-6 col-md">
-              <h5>Resources</h5>
+            <div class="col-6 col-md py-3">
+              <h5>Каталог</h5>
               <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="#">Resource name</a></li>
-                <li><a class="link-secondary" href="#">Resource</a></li>
-                <li><a class="link-secondary" href="#">Another resource</a></li>
-                <li><a class="link-secondary" href="#">Final resource</a></li>
+                <li><a class="link-secondary" href="/cloth">Одежда</a></li>
+                <li><a class="link-secondary" href="#">Концтовары</a></li>
+                <li><a class="link-secondary" href="#">Аксессуары</a></li>
               </ul>
             </div>
-            <div class="col-6 col-md">
-              <h5>Resources</h5>
+            <div class="col-6 col-md py-3">
+              <h5>Разное</h5>
               <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="#">Business</a></li>
-                <li><a class="link-secondary" href="#">Education</a></li>
-                <li><a class="link-secondary" href="#">Government</a></li>
-                <li><a class="link-secondary" href="#">Gaming</a></li>
-              </ul>
-            </div>
-            <div class="col-6 col-md">
-              <h5>About</h5>
-              <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="#">Team</a></li>
-                <li><a class="link-secondary" href="#">Locations</a></li>
-                <li><a class="link-secondary" href="#">Privacy</a></li>
-                <li><a class="link-secondary" href="#">Terms</a></li>
+                <li><a class="link-secondary" href="#">Связаться с нами</a></li>
+                <li><a class="link-secondary" href="#">Популярные вопросы</a></li>
               </ul>
             </div>
           </div>
