@@ -1,19 +1,32 @@
-<!DOCTYPE HTML>
-<html>
-<head>
-<title>Admin</title>
-</head>
-<body>
-<h2>Add items</h2>
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Магазин МУИВ</title>
+{% endblock %}
+
+{% block body %}
+
+
 <form action="/addItem" method="POST" enctype="multipart/form-data">
-	Name: <input type="text" name="name"><br>
-	Price: <input type="text" name="price"><br>
-	Description: <textarea name="description" rows=3 cols="40"></textarea><br>
-	Image: <input type="file" name="image"><br>
-	Stock: <input type="text" name="stock"><br>
-
-	<input type="submit">
+	<h1>Добавить товар</h1>
+	<div class="mb-3">
+	  <label for="name" class="form-label">Название товара</label>
+	  <input type="text" name="name"><br>
+	</div>
+	<div class="mb-3">
+		<label for="price" class="form-label">Цена</label>
+		<input type="text" name="price"><br>
+	</div>
+	<div class="mb-3">
+		<label for="description" class="form-label">Описание товара</label>
+		<textarea name="description" rows=3 cols="40"></textarea><br>
+	</div>
+	<div class="mb-3">
+		<label for="image" class="form-label">Фото товара</label>
+		<input type="file" name="image"><br>
+	</div>
+	<button type="submit" class="btn btn-secondary">Добавить товар</button>
 </form>
-</body>
-</html>
 
+
+{% endblock %}

@@ -8,79 +8,36 @@
 
 <body>
 <h1 class="text-center py-2">Одежда</h1>
-<div class='cards py-5 px-5'>  
-  <div class="row g-5">
-    <div class="col-lg-3">
-      <div class="shadow-lg card">
-        <a href="#"><img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg"  class="card-img" alt="Одежда"></a>
-      </div>
-    </div>
-    <div class="col-lg-3">
-      <div class="shadow-lg card" style="width: 20rem;">
-        <img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg" class="card-img-top" alt="Худи синий">
-        <div class="card-body d-grid">
-          <hr>
-          <h5 class="card-title text-center">Толстовка с капюшоном</h5>
-          <a href="#" class="btn btn-outline">Подробнее</a>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-3">
-      <div class="shadow-lg card" style="width: 20rem;">
-        <img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg" class="card-img-top" alt="Худи синий">
-        <div class="card-body d-grid">
-          <hr>
-          <h5 class="card-title text-center">Толстовка с капюшоном</h5>
-          <a href="#" class="btn btn-outline">Подробнее</a>
-          
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-3">
-      <div class="shadow-lg card" style="width: 20rem;">
-        <img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg" class="card-img-top" alt="Худи синий">
-        <div class="card-body d-grid">
-          <hr>
-          <h5 class="card-title text-center">Толстовка с капюшоном</h5>
-          <a href="#" class="btn btn-outline">Подробнее</a>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-3">
-      <div class="shadow-lg card" style="width: 20rem;">
-        <img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg" class="card-img-top" alt="Худи синий">
-        <div class="card-body d-grid">
-          <hr>
-          <h5 class="card-title text-center">Толстовка с капюшоном</h5>
-          <a href="#" class="btn btn-outline">Подробнее</a>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-3">
-      <div class="shadow-lg card" style="width: 20rem;">
-        <img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg" class="card-img-top" alt="Худи синий">
-        <div class="card-body d-grid">
-          <hr>
-          <h5 class="card-title text-center">Толстовка с капюшоном</h5>
-          <a href="#" class="btn btn-outline">Подробнее</a>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-3">
-      <div class="shadow-lg card" style="width: 20rem;">
-        <img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg" class="card-img-top" alt="Худи синий">
-        <div class="card-body d-grid">
-          <hr>
-          <h5 class="card-title text-center">Толстовка с капюшоном</h5>
-          <a href="#" class="btn btn-outline">Подробнее</a>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-3">
-        <div class="shadow-lg card">
-          <a href="#"><img src="https://storage.vsemayki.ru/images/0/0/610/610216/previews/people_4_manshort_back_darkblue_500.jpg" class="card-img" alt="Аксессуары"></a>
-        </div>
-    </div>
+<div class='row row-cols-lg-4 row-cols-2'>
+  {% for data in itemData %}
+			<tr class="col"  id="productName">
+				{% for row in data %}
+				<td>
+					<a class="card mb-4 py-3 mx-5" style="width: 22rem;" href="#">
+						<h5 class="card-title mx-auto">{{row[1]}}</h5>
+						<br><img class="mx-auto py-1" src="{{ url_for('static', filename='uploads/' + row[4]) }}" id="itemImage" />
+						<h5 class="card-text py-2 px-2">{{row[2]}} руб.</h5>
+						
+						<button href="#" class="btn btn-secondary mx-1"> В корзину</button>
+					</a>
+				</td>
+				{% endfor %}
+			</tr>
+			<tr class="col" id="productImage">
+				{% for row in data %}
+				<td>
+					
+				</td>
+				{% endfor %}
+			</tr>
+			<tr class="col" id="productPrice">
+				{% for row in data %}
+				
+				{% endfor %}
+			</tr>
+		{% endfor %}
+</div>
+  
 </div>
 </body>
 

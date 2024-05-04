@@ -9,8 +9,13 @@ ALLOWED_EXTENSIONS = set(['jpeg', 'jpg', 'png', 'gif', 'svg'])
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 @app.route('/') #Декоратор @. Отслеживание URL главная страница
-def homepage(): #Создание функции
-    return render_template('index.html') 
+def homepage():  #Создание функции
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT productId, name, price, description, image FROM products')
+        itemData = cur.fetchall()
+    itemData = parse(itemData)   
+    return render_template('index.html', itemData=itemData) 
 
 
 @app.route('/about')
@@ -21,7 +26,7 @@ def about():
 def cloth():
     with sqlite3.connect('database.db') as conn:
         cur = conn.cursor()
-        cur.execute('SELECT productId, name, price, description, image, stock FROM products')
+        cur.execute('SELECT productId, name, price, description, image FROM products')
         itemData = cur.fetchall()
     itemData= parse(itemData)
     return render_template('cloth.html', itemData=itemData)
@@ -30,6 +35,10 @@ def cloth():
 
 @app.route("/add")
 def add():
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT categoryId, name FROM categories")
+    conn.close()
     return render_template('add.html')
     
 
@@ -38,9 +47,9 @@ def add():
 def addItem():
     if request.method == "POST":
         name = request.form['name']
-        price = float(request.form['price'])
+        price = int(request.form['price'])
         description = request.form['description']
-        stock = int(request.form['stock'])
+        
         
 
         #Uploading image procedure
@@ -52,17 +61,40 @@ def addItem():
         with sqlite3.connect('database.db') as conn:
             try:
                 cur = conn.cursor()
-                cur.execute('''INSERT INTO products (name, price, description, image, stock) VALUES (?, ?, ?, ?, ?)''', (name, price, description, imagename, stock))
+                cur.execute('''INSERT INTO products (name, price, description, image) VALUES (?, ?, ?, ?)''', (name, price, description, imagename))
                 conn.commit()
                 msg="added successfully"
             except:
                 msg="error occured"
                 conn.rollback()
         conn.close()
-        print(msg)
-        return redirect(url_for('cloth'))
+        return redirect(url_for('add'))
+    
 
+@app.route("/remove")
+def remove():
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT productId, name, price, description, image FROM products')
+        data = cur.fetchall()
+    conn.close()
+    return render_template('remove.html', data=data)
 
+@app.route("/removeItem")
+def removeItem():
+    productId = request.args.get('productId')
+    with sqlite3.connect('database.db') as conn:
+        try:
+            cur = conn.cursor()
+            cur.execute('DELETE FROM products WHERE productID = ?', (productId, ))
+            conn.commit()
+            msg = "Deleted successsfully"
+        except:
+            conn.rollback()
+            msg = "Error occured"
+    conn.close()
+    print(msg)
+    return redirect(url_for('remove'))
 
 def allowed_file(filename):
     return '.' in filename and \
