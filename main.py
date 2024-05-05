@@ -10,12 +10,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 @app.route('/') #Декоратор @. Отслеживание URL главная страница
 def homepage():  #Создание функции
-    with sqlite3.connect('database.db') as conn:
-        cur = conn.cursor()
-        cur.execute('SELECT productId, name, price, description, image FROM products')
-        itemData = cur.fetchall()
-    itemData = parse(itemData)   
-    return render_template('index.html', itemData=itemData) 
+    return render_template('index.html') 
 
 
 @app.route('/about')
@@ -26,7 +21,7 @@ def about():
 def cloth():
     with sqlite3.connect('database.db') as conn:
         cur = conn.cursor()
-        cur.execute('SELECT productId, name, price, description, image FROM products')
+        cur.execute('SELECT productId, name, price, description, stock, image FROM products')
         itemData = cur.fetchall()
     itemData= parse(itemData)
     return render_template('cloth.html', itemData=itemData)
@@ -35,10 +30,6 @@ def cloth():
 
 @app.route("/add")
 def add():
-    with sqlite3.connect('database.db') as conn:
-        cur = conn.cursor()
-        cur.execute("SELECT categoryId, name FROM categories")
-    conn.close()
     return render_template('add.html')
     
 
@@ -49,8 +40,7 @@ def addItem():
         name = request.form['name']
         price = int(request.form['price'])
         description = request.form['description']
-        
-        
+        stock = int(request.form['stock'])
 
         #Uploading image procedure
         image = request.files['image']
@@ -61,7 +51,7 @@ def addItem():
         with sqlite3.connect('database.db') as conn:
             try:
                 cur = conn.cursor()
-                cur.execute('''INSERT INTO products (name, price, description, image) VALUES (?, ?, ?, ?)''', (name, price, description, imagename))
+                cur.execute('''INSERT INTO products (name, price, description, stock, image) VALUES (?, ?, ?, ?, ?)''', (name, price, description, stock, imagename))
                 conn.commit()
                 msg="added successfully"
             except:
@@ -71,14 +61,17 @@ def addItem():
         return redirect(url_for('add'))
     
 
+
 @app.route("/remove")
 def remove():
     with sqlite3.connect('database.db') as conn:
         cur = conn.cursor()
-        cur.execute('SELECT productId, name, price, description, image FROM products')
+        cur.execute('SELECT productId, name, price, description, stock, image FROM products')
         data = cur.fetchall()
     conn.close()
     return render_template('remove.html', data=data)
+
+
 
 @app.route("/removeItem")
 def removeItem():
@@ -96,6 +89,14 @@ def removeItem():
     print(msg)
     return redirect(url_for('remove'))
 
+
+
+
+
+
+
+
+
 def allowed_file(filename):
     return '.' in filename and \
             filename.rsplit('.', 1)[1] in ALLOWED_EXTENSIONS
@@ -112,6 +113,13 @@ def parse(data):
             i += 1
         ans.append(curr)
     return ans
+
+
+
+
+
+
+
 
 if __name__ == "__main__": #Проверка по имени файла
     app.run(debug=True) #Вывод ошибок на страницу
