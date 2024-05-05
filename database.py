@@ -19,12 +19,7 @@ conn.execute('''CREATE TABLE IF NOT EXISTS categories
 		name TEXT
 		)''')
 
-#cursor = conn.cursor()
 
-
-#cursor.execute('INSERT INTO categories (name) VALUES (?)', ('Одежда',))
-#cursor.execute('INSERT INTO categories (name) VALUES (?)', ('Аксессуары',))
-#cursor.execute('INSERT INTO categories (name) VALUES (?)', ('Концтовары',))
 
 
 

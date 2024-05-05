@@ -10,7 +10,18 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 @app.route('/') #Декоратор @. Отслеживание URL главная страница
 def homepage():  #Создание функции
-    return render_template('index.html') 
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT productId, name, price, description, image, stock FROM products')
+        itemData = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+    itemData = parse(itemData)   
+    return render_template('index.html', itemData=itemData, categoryData=categoryData)
+
+
+
+
 
 
 @app.route('/about')
@@ -23,14 +34,26 @@ def cloth():
         cur = conn.cursor()
         cur.execute('SELECT productId, name, price, description, stock, image FROM products')
         itemData = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
     itemData= parse(itemData)
-    return render_template('cloth.html', itemData=itemData)
+    return render_template('cloth.html', itemData=itemData, categoryData=categoryData)
 
 
 
 @app.route("/add")
 def add():
-    return render_template('add.html')
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT productId, name, price, description, stock, image FROM products')
+        data = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categories = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+        
+    conn.close()
+    return render_template('add.html', data=data, categoryData=categoryData, categories=categories)
     
 
 
@@ -41,6 +64,7 @@ def addItem():
         price = int(request.form['price'])
         description = request.form['description']
         stock = int(request.form['stock'])
+        categoryId = int(request.form['category'])
 
         #Uploading image procedure
         image = request.files['image']
@@ -51,7 +75,7 @@ def addItem():
         with sqlite3.connect('database.db') as conn:
             try:
                 cur = conn.cursor()
-                cur.execute('''INSERT INTO products (name, price, description, stock, image) VALUES (?, ?, ?, ?, ?)''', (name, price, description, stock, imagename))
+                cur.execute('''INSERT INTO products (name, price, description, stock, categoryId, image) VALUES (?, ?, ?, ?, ?, ?)''', (name, price, description, stock, categoryId, imagename))
                 conn.commit()
                 msg="added successfully"
             except:
@@ -68,8 +92,10 @@ def remove():
         cur = conn.cursor()
         cur.execute('SELECT productId, name, price, description, stock, image FROM products')
         data = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
     conn.close()
-    return render_template('remove.html', data=data)
+    return render_template('remove.html', data=data, categoryData=categoryData)
 
 
 
@@ -93,6 +119,25 @@ def removeItem():
 
 
 
+
+
+
+
+
+
+@app.route("/categories")
+def displayCategory():
+        categoryId = request.args.get("categoryId")
+        with sqlite3.connect('database.db') as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT products.productId, products.name, products.price, products.image, categories.name FROM products, categories WHERE products.categoryId = categories.categoryId AND categories.categoryId = ?", (categoryId, ))
+            data = cur.fetchall()
+            cur.execute('SELECT categoryId, name FROM categories')
+            categoryData = cur.fetchall()
+            categoryName=data[0][4]
+        conn.close()
+        data = parse(data)
+        return render_template('categories.html', data=data, categoryName=categoryName, categoryData=categoryData)
 
 
 

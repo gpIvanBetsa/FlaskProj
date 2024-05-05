@@ -27,11 +27,13 @@
               <ul class="navbar-nav me-auto">
                 <li class="nav-item mx-auto">
                   <a class="nav-link mx-2 text-center" data-bs-toggle="dropdown" href="#">Каталог <i class="px-1 fa-solid fa-caret-down"></i></a>
+                  
                   <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="/cloth">Одежда</a></li>
-                    <li><a class="dropdown-item" href="#">Аксессуары</a></li>
-                    <li><a class="dropdown-item" href="#">Концтовары</a></li>
+                    {% for row in categoryData %}
+                    <li><a class="dropdown-item" href="/categories?categoryId={{row[0]}}">{{row[1]}}</a></li>
+                    {% endfor %}
                   </ul>
+                  
                 </li>
                 <li class="nav-item mx-auto">
                   <a class="nav-link mx-2" href="#">Оплата и доставка</a>

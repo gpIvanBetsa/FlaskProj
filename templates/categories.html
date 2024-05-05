@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Магазин МУИВ</title>
+{% endblock %}
+
+{% block body %}
+
+
+<div>
+	<h1 class="text-center py-2">{{categoryName}}</h1>
+    <div class='row row-cols-lg-4 row-cols-2'>
+        {% for itemData in data %}
+		<tr class="col" id="productName">
+			{% for row in itemData %}
+			<td>
+				<a class="card shadow-lg mb-4 py-3 mx-5" style="width: 22rem;  border: 1;" href="#">
+                    <h5 class="card-title mx-auto">{{row[1]}}</h5>
+                    <br><img class="mx-auto py-1" src="{{ url_for('static', filename='uploads/' + row[3])}}" id="itemImage" />
+                    <h5 class="card-text py-2 px-2">{{row[2]}} руб.</h5>
+					<button href="#" class="btn btn-secondary mx-1"> В корзину</button>
+				</a>
+			</td>
+			{% endfor %}
+		</tr>
+		<tr id="productImage">
+			{% for row in itemData %}
+			<td>
+				
+					
+			</td>
+			{% endfor %}
+		</tr>
+		<tr id="productPrice">
+			{% for row in itemData %}
+			<td>
+
+			</td>
+			{% endfor %}
+		</tr>
+	{% endfor %}
+    </div>
+	
+
+
+
+{% endblock %}

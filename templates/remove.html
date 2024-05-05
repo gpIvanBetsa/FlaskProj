@@ -7,13 +7,13 @@
 {% block body %}
 <h1 class="text-center py-2">Удалить товар</h1>
 <table>
-	{% for i in range(5) %}
+	{% for i in range(6) %}
 	<tr class="text-center">
 		{% for row in data %}
 		<td >
 			<a style="text-decoration: none;" href="/removeItem?productId={{row[0]}}" >
 			
-            {% if i == 4 %}
+            {% if i == 5 %}
 			<div class="card mb-4 py-3 mx-5">
 			
                 <img src="{{ url_for('static', filename='uploads/' + row[i]) }}" id="itemImage" />

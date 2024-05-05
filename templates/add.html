@@ -29,6 +29,11 @@
 		<label for="stock" class="form-label">Количество</label>
 		<input type="text" name="stock"><br>
 	</div>
+	Category: <select name="category">
+		{% for row in categories %}
+			<option value="{{row[0]}}">{{row[1]}}</option>
+		{% endfor %}
+	</select><br>
 	<button type="submit" class="btn btn-secondary">Добавить товар</button>
 </form>
 
