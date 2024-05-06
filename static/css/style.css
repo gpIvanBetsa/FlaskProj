@@ -121,8 +121,15 @@ h1
 	font-weight:400;
 	
 }
-
-
+.centered {
+	color:white;
+	font-size: 30px;
+	font-weight:400;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
 
 
 
