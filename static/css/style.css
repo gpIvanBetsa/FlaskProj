@@ -199,11 +199,6 @@ footer
 	width: 300px;
 }
 
-@media screen and (max-width: 200px) {
-	.display {
-	  font-size: 0.9em;
-	}
-  }
 
 
 .row {
