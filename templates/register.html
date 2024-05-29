@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Регистрация</title>
+{% endblock %}
+
+{% block body %}
+
+<body>
+<form action="/register" method="POST" onsubmit="return validate()">
+    <p>Email: <input type="email" name="email" required></p>
+
+    <P>Пароль: <input type="password" name="password" id="password" required></p>
+
+    <p>Подтвердите пароль: <input type="password" name="cpassword" id="cpassword"></p>
+
+    <p>Имя: <input type="text" name="firstName"></p>
+    <p>Фамилия: <input type="text" name="lastName"></p>
+    <p>Страна: <input type="text" name="country"></p>
+    <p>Город: <input type="text" name="city"></p>
+    <p>Адресс: <input type="text" name="address"></p>
+    <p>Номер телефона: <input type="tel" name="phone"></p>
+
+    <p><input type="submit" value="Продолжить"></p>
+
+    <a href="/loginForm">Войти в существующий аккаунт</a>
+</form>
+</body>
+
+{% endblock %}

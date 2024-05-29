@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Магазин МУИВ</title>
+{% endblock %}
+
+{% block body %}
+
+
+<div id="cartItems">
+	<h2>Корзина</h2>
+	<div id="tableItems">
+		{% for row in products %}
+		<div>
+			<hr id="seperator">
+			<div id="itemImage">
+				<img style="width: 16rem" src={{url_for('static', filename='uploads/'+row[3])}} id="image"/>
+			</div>
+			<div id="itemName">
+				<span id="itemNameTag">{{row[1]}}</span><br>
+				В наличии<br>
+				
+			</div>
+			<div id="itemPrice">
+				{{row[2]}} руб.
+			</div>
+            <a href="/removeFromCart?productId={{row[0]}}">Удалить</a>
+		</div>
+		{% endfor %}
+		<hr id="seperator">
+		<div id="total">
+			<span id="subtotal">Сумма</span> : {{totalPrice}} руб.
+		</div>
+	</div>
+</div>
+<a href="/checkout">Оформить заказ</a>
+
+{% endblock %}

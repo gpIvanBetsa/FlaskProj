@@ -26,7 +26,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
               <ul class="navbar-nav me-auto">
                 <li class="nav-item ms-auto">
-                  <a class="nav-link mx-2 text-center" data-bs-toggle="dropdown" href="#">Каталог <i class="px-1 fa-solid fa-caret-down"></i></a>
+                  <a class="nav-link mx-2 text-center" data-bs-toggle="dropdown" style="color: rgb(19, 32, 65);" href="#">Каталог <i class="px-1 fa-solid fa-caret-down"></i></a>
                   
                   <ul class="dropdown-menu">
                     {% for row in categoryData %}
@@ -46,16 +46,37 @@
                 </li>
                 
               </ul>
-              <li class="navbar-nav">
-                <a class="nav-link ms-auto px-4" href="#"><i class="fa-solid fa-cart-shopping"></i></a>
-                <a class="nav-link ms-auto px-4" href="#"><i class="fa-solid fa-user"></i></a>
-              </li> 
              
             </div>
-            
-            
+            {% if not loggedIn %}
+            <div id="signInButton">
+              <div class="dropdown px-5 mx-auto">
+                <button type="button" class="btn btn-lg" data-bs-toggle="dropdown" aria-expanded="false" style="color: rgb(19, 32, 65);">
+                  <i class="fa-solid fa-user"></i>
+                </button>
+                  <div class="dropdown-menu my-4">
+                    <a class="dropdown-item" href="/loginForm">Войти</a>
+                    <a class="dropdown-item" href="/registerForm">Регистрация</a>
+                  </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="dropdown px-5 mx-auto">
+              <button type="button" class="btn btn-lg" data-bs-toggle="dropdown" aria-expanded="false" style="color: rgb(19, 32, 65);">
+                <i class="fa-solid fa-user"></i>
+              </button>
+                <div class="dropdown-menu my-4">
+                  <a class="dropdown-item" href="/account/profile">Профиль</a>
+                  <hr>
+                  <a class="dropdown-item" href="/logout">Выйти</a>
+                </div>
+              </div>
+            {% endif %}
+            <a class="nav-link px-5 mx-auto" href="/cart"><i class="fa-solid fa-cart-shopping"></i>
+              {{cartItems}}
+            </a>
           </div>
-          
+                
         </nav>
         
       {% block body %}

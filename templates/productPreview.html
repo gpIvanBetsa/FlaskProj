@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>{{data[1]}}</title>
+{% endblock %}
+
+{% block body %}
+
+<div id="display">
+	<div id="productName">
+		<h1>{{data[1]}}</h1>
+	</div>
+	<div>
+		<img style="width: 40rem" src={{url_for('static', filename='uploads/'+data[4]) }} id="productImage"/>
+	</div>
+
+	<div id="productPreview">
+		<h2>Описание</h2>
+		<table id="previewTable">
+			<tr>
+				<td>{{data[1]}}</td>
+			</tr>
+			<tr>
+				<td>Цена</td>
+				<td>{{data[2]}} руб.</td>
+			</tr>
+			<tr>
+				<td>Остаток</td>
+				<td>{{data[5]}}</td>
+			</tr>
+		</table>
+		<p>{{data[3]}}</p>
+	</div>
+    <div id="addToCart" method="POST">
+		<a href="/addToCart?productId={{request.args.get('productId')}}">Добавить в корзину</a>
+	</div>
+
+    {% endblock %}

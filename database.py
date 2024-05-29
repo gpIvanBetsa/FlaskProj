@@ -3,6 +3,25 @@ import sqlite3
 conn = sqlite3.connect('database.db')
 
 
+conn.execute('''CREATE TABLE IF NOT EXISTS users 
+		(userId INTEGER PRIMARY KEY, 
+		password TEXT,
+		email TEXT,
+		firstName TEXT,
+		lastName TEXT,
+		address TEXT,
+		country TEXT,
+		city TEXT, 
+		phone TEXT
+		)''')
+
+conn.execute('''CREATE TABLE IF NOT EXISTS cart
+		(userId INTEGER,
+		productId INTEGER,
+		FOREIGN KEY(userId) REFERENCES users(userId),
+		FOREIGN KEY(productId) REFERENCES products(productId)
+		)''')
+
 conn.execute('''CREATE TABLE IF NOT EXISTS products
 		(productId INTEGER PRIMARY KEY,
 		name TEXT,

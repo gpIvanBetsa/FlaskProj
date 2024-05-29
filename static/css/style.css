@@ -82,8 +82,16 @@ a:hover {
 	left: auto;
 	background-color: rgba(255, 255, 255, 0.37);
 	-webkit-backdrop-filter: saturate(180%) blur(20px);
-	backdrop-filter: saturate(200%) blur(20px);
+	backdrop-filter: saturate(180%) blur(20px);
 	text-decoration: none;
+	animation: downOut 300ms ease-in-out forwards;
+	
+}
+.dropdown-menu 
+{
+	right: auto;
+	left: auto;
+	
 	animation: downOut 300ms ease-in-out forwards;
 	
 }
@@ -250,3 +258,11 @@ form
 }
 
 /*add*/
+
+/* login */
+
+
+
+
+
+/*login*/
