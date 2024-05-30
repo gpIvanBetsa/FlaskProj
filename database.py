@@ -22,6 +22,30 @@ conn.execute('''CREATE TABLE IF NOT EXISTS cart
 		FOREIGN KEY(productId) REFERENCES products(productId)
 		)''')
 
+conn.execute('''
+CREATE TABLE IF NOT EXISTS orders (
+    orderID INTEGER PRIMARY KEY,
+    userId INTEGER,
+    totalPrice INTEGER,
+    FOREIGN KEY(userId) REFERENCES users(userId)
+)
+''')
+
+
+
+
+conn.execute('''
+CREATE TABLE IF NOT EXISTS order_items (
+    orderItemID INTEGER PRIMARY KEY,
+    orderID INTEGER,
+    productId INTEGER,
+    FOREIGN KEY(orderID) REFERENCES orders(orderID),
+    FOREIGN KEY(productId) REFERENCES products(productId)
+)
+''')
+
+
+
 conn.execute('''CREATE TABLE IF NOT EXISTS products
 		(productId INTEGER PRIMARY KEY,
 		name TEXT,

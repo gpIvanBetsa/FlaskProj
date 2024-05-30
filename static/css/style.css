@@ -29,6 +29,30 @@ a:hover {
 	color: #555;
 }
 
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 20px 0;
+}
+th, td {
+	padding: 12px;
+	border: 1px solid #ddd;
+	text-align: left;
+}
+th {
+	background-color: #f2f2f2;
+}
+tr:nth-child(even) {
+	background-color: #f9f9f9;
+}
+tr:hover {
+	background-color: #f1f1f1;
+}
+.container {
+	width: 80%;
+	margin: auto;
+}
 /* navbar */
 .navbar {
 	background-color: rgba(255, 255, 255, 0.37);
@@ -127,6 +151,8 @@ h1
 	font-family: 'Lato', sans-serif;
 	font-size: 20px;
 	font-weight:400;
+	max-width: 350px;
+	min-width: 100px;
 	
 }
 .centered {

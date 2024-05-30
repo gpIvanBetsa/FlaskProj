@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Профиль</title>
+{% endblock %}
+
+{% block body %}
+
+<div class="container mx-auto">
+    <h2> Здравствуйте, {{firstName}}</h2>
+	<a href="/account/profile/edit" type="button" class="btn btn-danger my-5">Изменить данные профиля</a><br>
+	<a href="/account/profile/changePassword" type="button" class="btn btn-danger my-5">Изменить пароль</a>
+</div>
+{% endblock %}

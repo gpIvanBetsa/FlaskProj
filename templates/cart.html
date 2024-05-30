@@ -1,38 +1,57 @@
 {% extends 'base.html' %}
 
 {% block title %}
-<title>Магазин МУИВ</title>
+<title>Корзина</title>
 {% endblock %}
 
 {% block body %}
 
 
-<div id="cartItems">
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+	<div>
+		<ul>
+			{% for message in messages %}
+				<li>{{ message }}</li>
+			{% endfor %}
+		</ul>
+	</div>
+{% endif %}
+{% endwith %}
+
+
+<div  id="cartItems">
 	<h2>Корзина</h2>
-	<div id="tableItems">
-		{% for row in products %}
-		<div>
-			<hr id="seperator">
-			<div id="itemImage">
-				<img style="width: 16rem" src={{url_for('static', filename='uploads/'+row[3])}} id="image"/>
-			</div>
-			<div id="itemName">
-				<span id="itemNameTag">{{row[1]}}</span><br>
-				В наличии<br>
-				
-			</div>
-			<div id="itemPrice">
-				{{row[2]}} руб.
-			</div>
-            <a href="/removeFromCart?productId={{row[0]}}">Удалить</a>
-		</div>
-		{% endfor %}
-		<hr id="seperator">
-		<div id="total">
-			<span id="subtotal">Сумма</span> : {{totalPrice}} руб.
-		</div>
+	<table>
+		<thead>
+			<tr>
+				<th>Изображение</th>
+				<th>Продукт</th>
+				<th>Цена</th>
+				<th>Удалить</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for product in products %}
+			<tr>
+				<td><img src="{{url_for('static', filename='uploads/'+product[3])}}" alt="{{ product[1] }}" width="300px"></td>
+				<td>{{ product[1] }}</td>
+				<td>{{ product[2] }} руб.</td>
+				<td><a href="{{ url_for('removeFromCart', productId=product[0]) }}">Удалить</a></td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	<h3 class="mx-5">Итого: {{ totalPrice }} руб.</h3>
+	<div class="form-group mx-5">
+		<lable for="deliveryMethod">Способ доставки:</lable>
+		<select class="form-control-sm" id="deliveryMethod" name="deliveryMethod" required>
+			<option value="pickup">Самовывоз</option>
+			<option value="courier">Доставка курьером</option>
+		</select>
 	</div>
 </div>
-<a href="/checkout">Оформить заказ</a>
+<a class="mx-5" href="{{ url_for('order') }}">Оформить заказ</a>
+
 
 {% endblock %}

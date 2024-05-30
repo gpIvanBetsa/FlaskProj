@@ -36,10 +36,10 @@
                   
                 </li>
                 <li class="nav-item ms-auto">
-                  <a class="nav-link mx-2" href="#">Оплата и доставка</a>
+                  <a class="nav-link mx-2" href="/payment_deliv">Оплата и доставка</a>
                 </li>
                 <li class="nav-item ms-auto">
-                  <a class="nav-link mx-2" href="#">Контакты</a>
+                  <a class="nav-link mx-2" href="/contacts">Контакты</a>
                 </li>
                 <li class="nav-item ms-auto">
                   <a class="nav-link mx-2" href="/about">Об Университете</a>
@@ -61,19 +61,19 @@
                 </div>
             </div>
             {% else %}
-            <div class="dropdown px-5 mx-auto">
+            <div class="dropdown px-4 mx-auto">
               <button type="button" class="btn btn-lg" data-bs-toggle="dropdown" aria-expanded="false" style="color: rgb(19, 32, 65);">
                 <i class="fa-solid fa-user"></i>
               </button>
                 <div class="dropdown-menu my-4">
                   <a class="dropdown-item" href="/account/profile">Профиль</a>
+                  <a class="dropdown-item" href="/user_orders">Заказы</a>
                   <hr>
                   <a class="dropdown-item" href="/logout">Выйти</a>
                 </div>
               </div>
             {% endif %}
-            <a class="nav-link px-5 mx-auto" href="/cart"><i class="fa-solid fa-cart-shopping"></i>
-              {{cartItems}}
+            <a class="nav-link px-5 mx-auto" href="/cart"><i class="fa-solid fa-cart-shopping"></i>{{cartItems}}
             </a>
           </div>
                 
@@ -89,24 +89,17 @@
             <div class="col-6 col-md py-3">
               <h5>О нас</h5>
               <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="#">Об университете</a></li>
-                <li><a class="link-secondary" href="#">Доставка и оплата</a></li>
-                <li><a class="link-secondary" href="#">Контакты</a></li>
+                <li><a class="link-secondary" href="/about">Об университете</a></li>
+                <li><a class="link-secondary" href="/payment_deliv">Доставка и оплата</a></li>
+                <li><a class="link-secondary" href="/contacts">Контакты</a></li>
               </ul>
             </div>
             <div class="col-6 col-md py-3">
               <h5>Каталог</h5>
               <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="/cloth">Одежда</a></li>
-                <li><a class="link-secondary" href="#">Концтовары</a></li>
-                <li><a class="link-secondary" href="#">Аксессуары</a></li>
-              </ul>
-            </div>
-            <div class="col-6 col-md py-3">
-              <h5>Разное</h5>
-              <ul class="list-unstyled text-small">
-                <li><a class="link-secondary" href="#">Связаться с нами</a></li>
-                <li><a class="link-secondary" href="#">Популярные вопросы</a></li>
+                <li><a class="link-secondary" href="/categories?categoryId=1">Одежда</a></li>
+                <li><a class="link-secondary" href="/categories?categoryId=3">Концтовары</a></li>
+                <li><a class="link-secondary" href="/categories?categoryId=2">Аксессуары</a></li>
               </ul>
             </div>
           </div>

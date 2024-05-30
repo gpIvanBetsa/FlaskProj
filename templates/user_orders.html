@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Заказы</title>
+{% endblock %}
+
+{% block body %}
+
+<body>
+    <h1 class="text-center">Мои заказы</h1>
+    <table id="order">
+        <thead>
+            <tr>
+                <th>Номер заказа</th>
+                <th>Дата заказа</th>
+                <th>Сумма заказа</th>
+                <th>Продукция</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.orderID }}</td>
+                <td>{{ order.orderDate }}</td>
+                <td>{{ order.totalPrice }}</td>
+                <td>
+                    <ul>
+                        {% for product in order.products %}
+                        <li>{{ product.name }} ({{ product.price }} руб.)</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a class="mx-5" href="{{ url_for('homepage') }}">Вернуться на главную страницу</a>
+</body>
+{% endblock %}

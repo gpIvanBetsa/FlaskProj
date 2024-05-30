@@ -1,6 +1,9 @@
 from flask import *
 import sqlite3, hashlib, os
 from werkzeug.utils import secure_filename
+import uuid
+import random
+from datetime import datetime
 
 app = Flask(__name__) #Создание объекта на основе класса
 app.secret_key = 'random string'
@@ -113,6 +116,86 @@ def allowed_file(filename):
     return '.' in filename and \
             filename.rsplit('.', 1)[1] in ALLOWED_EXTENSIONS
 
+###profile###
+@app.route("/account/profile")
+def profile():
+    if 'email' not in session:
+        return redirect(url_for('homepage'))
+    loggedIn, firstName, noOfItems = getLoginDetails()
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+    return render_template("profile.html", loggedIn=loggedIn, firstName=firstName, noOfItems=noOfItems, categoryData=categoryData)
+
+@app.route("/account/profile/edit")
+def editProfile():
+    if 'email' not in session:
+        return redirect(url_for('homepage'))
+    loggedIn, firstName, noOfItems = getLoginDetails()
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT userId, email, firstName, lastName, address, city, country, phone FROM users WHERE email = ?", (session['email'], ))
+        profileData = cur.fetchone()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+    conn.close()
+    return render_template("editProfile.html", profileData=profileData, loggedIn=loggedIn, firstName=firstName, noOfItems=noOfItems, categoryData=categoryData)
+
+@app.route("/account/profile/changePassword", methods=["GET", "POST"])
+def changePassword():
+    if 'email' not in session:
+        return redirect(url_for('loginForm'))
+    if request.method == "POST":
+        oldPassword = request.form['oldpassword']
+        oldPassword = hashlib.md5(oldPassword.encode()).hexdigest()
+        newPassword = request.form['newpassword']
+        newPassword = hashlib.md5(newPassword.encode()).hexdigest()
+        with sqlite3.connect('database.db') as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT userId, password FROM users WHERE email = ?", (session['email'], ))
+            userId, password = cur.fetchone()
+            if (password == oldPassword):
+                try:
+                    cur.execute("UPDATE users SET password = ? WHERE userId = ?", (newPassword, userId))
+                    conn.commit()
+                    msg="Успешно изменен"
+                except:
+                    conn.rollback()
+                    msg = "Ошибка"
+                return render_template("changePassword.html", msg=msg)
+            else:
+                msg = "Несоответсвие"
+        conn.close()
+        return render_template("changePassword.html", msg=msg)
+    else:
+        return render_template("changePassword.html")
+    
+@app.route("/updateProfile", methods=["GET", "POST"])
+def updateProfile():
+    if request.method == 'POST':
+        email = request.form['email']
+        firstName = request.form['firstName']
+        lastName = request.form['lastName']
+        city = request.form['city']
+        country = request.form['country']
+        phone = request.form['phone']
+        with sqlite3.connect('database.db') as con:
+                try:
+                    cur = con.cursor()
+                    cur.execute('UPDATE users SET firstName = ?, lastName = ?, city = ?, country = ?, phone = ? WHERE email = ?', (firstName, lastName, city, country, phone, email))
+
+                    con.commit()
+                    msg = "Успешно"
+                except:
+                    con.rollback()
+                    msg = "Обнаружена ошибка"
+        con.close()
+        print(msg)
+        return redirect(url_for('editProfile'))
+
+###profile###
+
 
 
 @app.route('/about')
@@ -126,6 +209,31 @@ def about():
         categoryData = cur.fetchall()
     itemData= parse(itemData)
     return render_template('about.html', itemData=itemData, categoryData=categoryData, loggedIn=loggedIn, cartItems=cartItems, firstName=firstName)
+
+@app.route('/contacts')
+def contacts():
+    loggedIn, firstName, cartItems  = getLoginDetails()
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT productId, name, price, description, stock, image FROM products')
+        itemData = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+    itemData= parse(itemData)
+    return render_template('contacts.html', itemData=itemData, categoryData=categoryData, loggedIn=loggedIn, cartItems=cartItems, firstName=firstName)
+
+@app.route('/payment_deliv')
+def payment_deliv():
+    loggedIn, firstName, cartItems  = getLoginDetails()
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT productId, name, price, description, stock, image FROM products')
+        itemData = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+    itemData= parse(itemData)
+    return render_template('/payment_deliv.html', itemData=itemData, categoryData=categoryData, loggedIn=loggedIn, cartItems=cartItems, firstName=firstName)
+
 
 
 
@@ -241,34 +349,6 @@ def displayCategory():
 
 
 
-def is_valid(email, password):
-    con = sqlite3.connect('database.db')
-    cur = con.cursor()
-    cur.execute('SELECT email, password FROM users')
-    data = cur.fetchall()
-    for row in data:
-        if row[0] == email and row[1] == hashlib.md5(password.encode()).hexdigest():
-            return True
-    return False
-
-
-def allowed_file(filename):
-    return '.' in filename and \
-            filename.rsplit('.', 1)[1] in ALLOWED_EXTENSIONS
-
-def parse(data):
-    ans = []
-    i = 0
-    while i < len(data):
-        curr = []
-        for j in range(7):
-            if i >= len(data):
-                break
-            curr.append(data[i])
-            i += 1
-        ans.append(curr)
-    return ans
-
 
 ### cart ###
 @app.route("/addToCart")
@@ -284,10 +364,10 @@ def addToCart():
             try:
                 cur.execute("INSERT INTO cart (userId, productId) VALUES (?, ?)", (userId, productId))
                 conn.commit()
-                msg = "Added successfully"
+                msg = "Успешно добавлено"
             except:
                 conn.rollback()
-                msg = "Error occured"
+                msg = "Обнаружена ошибка добавления"
         conn.close()
         print(msg)
         return redirect(url_for('homepage'))
@@ -332,6 +412,107 @@ def removeFromCart():
     return redirect(url_for('cart'))
 ### cart ###
 
+
+###orders###
+@app.route("/order")
+def order():
+    if 'email' not in session:
+        return redirect(url_for('loginForm'))
+    
+    loggedIn, firstName, cartItems = getLoginDetails()
+    email = session['email']
+    if cartItems == 0:
+        flash('Ваша корзина пуста. Невозможно создать заказ без товаров.')
+        return redirect(url_for('cart')) 
+    orderID = random.randint(100000, 999999)
+    deliveryMethod = request.form.get('deliveryMethod')
+    orderDate = datetime.now().strftime('%Y-%m-%d')
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+        cur.execute("SELECT userId FROM users WHERE email = ?", (email, ))
+        userId = cur.fetchone()[0]
+        
+        cur.execute("SELECT products.productId, products.name, products.price, products.image FROM products, cart WHERE products.productId = cart.productId AND cart.userId = ?", (userId, ))
+        products = cur.fetchall()
+
+        totalPrice = 0
+        for row in products:
+            totalPrice += row[2]
+        cur.execute("INSERT INTO orders (orderID, userId, totalPrice, deliveryMethod, orderDate) VALUES (?, ?, ?, ?, ?)", (orderID, userId, totalPrice, deliveryMethod, orderDate))
+        
+        for product in products:
+            cur.execute("INSERT INTO order_items (orderID, productId) VALUES (?, ?)", (orderID, product[0]))
+            # Очистка корзины после оформления заказа
+            cur.execute("DELETE FROM cart WHERE userId = ?", (userId,))   
+
+        conn.commit()
+    
+    return render_template("order.html", orderID=orderID, products=products, totalPrice=totalPrice, loggedIn=loggedIn, firstName=firstName, cartItems=cartItems, categoryData=categoryData)
+
+@app.route("/user_orders")
+def user_orders():
+    if 'email' not in session:
+        return redirect(url_for('loginForm'))
+
+    loggedIn, firstName, _ = getLoginDetails()
+    email = session['email']
+
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+        cur.execute("SELECT userId FROM users WHERE email = ?", (email,))
+        userId = cur.fetchone()[0]
+        cur.execute("SELECT orderID, orderDate, totalPrice, deliveryMethod FROM orders WHERE userId = ?", (userId,))
+        orders = cur.fetchall()
+
+        order_list = []
+        for order in orders:
+            orderID, orderDate, totalPrice, deliveryMethod = order
+            cur.execute("SELECT products.name, products.price FROM products, order_items WHERE products.productId = order_items.productId AND order_items.orderID = ?", (orderID,))
+            products = cur.fetchall()
+            product_list = [{'name': product[0], 'price': product[1]} for product in products]
+            order_list.append({
+                'orderID': orderID,
+                'orderDate': orderDate,
+                'totalPrice': totalPrice,
+                'deliveryMethod': deliveryMethod,
+                'products': product_list
+            })
+
+    return render_template("user_orders.html", loggedIn=loggedIn, firstName=firstName, orders=order_list, categoryData=categoryData)
+###orders###
+
+
+def is_valid(email, password):
+    con = sqlite3.connect('database.db')
+    cur = con.cursor()
+    cur.execute('SELECT email, password FROM users')
+    data = cur.fetchall()
+    for row in data:
+        if row[0] == email and row[1] == hashlib.md5(password.encode()).hexdigest():
+            return True
+    return False
+
+
+def allowed_file(filename):
+    return '.' in filename and \
+            filename.rsplit('.', 1)[1] in ALLOWED_EXTENSIONS
+
+def parse(data):
+    ans = []
+    i = 0
+    while i < len(data):
+        curr = []
+        for j in range(7):
+            if i >= len(data):
+                break
+            curr.append(data[i])
+            i += 1
+        ans.append(curr)
+    return ans
 
 
 
