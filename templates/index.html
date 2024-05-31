@@ -14,13 +14,13 @@
     </div>
     <div class="carousel-inner modal-fullscreen-sm">
       <div class="carousel-item active" data-bs-interval="1000">
-        <img src="https://www.muiv.ru/local/templates/muiv/img/demo/gallery/gallery-home-big/gallery-home-1-big.webp" width="1340" height="740" class="d-md-block mx-auto py-5" alt="first">
+        <img src="{{ url_for('static', filename='/img/slaid1.png') }}" width="1330" height="740" class="d-md-block mx-auto py-5" alt="first">
       </div>
       <div class="carousel-item" data-bs-interval="1000">
-        <img src="https://www.muiv.ru/local/templates/muiv/img/demo/gallery/gallery-home-big/gallery-home-2-big.webp" width="1340" height="740" class="d-md-block mx-auto py-5" alt="second">
+        <img src="{{ url_for('static', filename='/img/slaid2.png') }}" width="1340" height="740" class="d-md-block mx-auto py-5" alt="second">
       </div>
       <div class="carousel-item" data-bs-interval="1000">
-        <img src="https://www.muiv.ru/local/templates/muiv/img/demo/gallery/gallery-home-big/gallery-home-3-big.webp" width="1340" height="740" class="d-md-block mx-auto py-5" alt="third">
+        <img src="{{ url_for('static', filename='/img/slaid3.png') }}" width="1340" height="740" class="d-md-block mx-auto py-5" alt="third">
       </div>
     </div>
     <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
@@ -36,17 +36,17 @@
     <div class="row row-cols-lg-4 g-4">
       <div class="col-lg-4">
         <div class="shadow-lg card">
-          <a href="/categories?categoryId=1"><img src="https://praktika-reklama.ru/images/stories/virtuemart/product/14366.40_1_1000x1000.jpg"  class="card-img" alt="Одежда"></a>
+          <a href="/categories?categoryId=1"><img src="{{ url_for('static', filename='/img/categoryCloth.png') }}" style="width: 100%" class="card-img" alt="Одежда"></a>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="shadow-lg card">
-          <a href="/categories?categoryId=3"><img src="https://krasniykarandash.ru/upload/iblock/f21/f21a797d3e7ad2f120361245703d7fa9.jpg"  class="card-img" alt="Канцтовары"></a>
+          <a href="/categories?categoryId=3"><img src="{{ url_for('static', filename='/img/category3.png') }}"  class="card-img" alt="Канцтовары"></a>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="shadow-lg card">
-          <a href="/categories?categoryId=2"><img src="https://giftprime.ru/wp-content/uploads/2022/07/09edd7295facefecb1f319c76d2a7747.jpg" class="card-img" alt="Аксессуары"></a>
+          <a href="/categories?categoryId=2"><img src="{{ url_for('static', filename='/img/category2.png') }}" class="card-img" alt="Аксессуары"></a>
         </div>
       </div>
     </div>

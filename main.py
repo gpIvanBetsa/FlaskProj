@@ -1,7 +1,7 @@
 from flask import *
 import sqlite3, hashlib, os
 from werkzeug.utils import secure_filename
-import uuid
+
 import random
 from datetime import datetime
 
@@ -389,7 +389,8 @@ def cart():
     totalPrice = 0
     for row in products:
         totalPrice += row[2]
-    return render_template("cart.html", products = products, totalPrice=totalPrice, loggedIn=loggedIn, firstName=firstName, cartItems=cartItems, categoryData=categoryData)
+    hasProducts = len(products) > 0
+    return render_template("cart.html", products = products, totalPrice=totalPrice, loggedIn=loggedIn, firstName=firstName, cartItems=cartItems, categoryData=categoryData, hasProducts=hasProducts)
 
 @app.route("/removeFromCart")
 def removeFromCart():
