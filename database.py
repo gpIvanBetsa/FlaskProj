@@ -32,8 +32,6 @@ CREATE TABLE IF NOT EXISTS orders (
 ''')
 
 
-
-
 conn.execute('''
 CREATE TABLE IF NOT EXISTS order_items (
     orderItemID INTEGER PRIMARY KEY,
