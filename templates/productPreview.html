@@ -29,8 +29,17 @@
 			</tr>
 		</table>
 	</div>
-    <div class="mx-5" id="addToCart">
-		<a href="/addToCart?productId={{request.args.get('productId')}}">Добавить в корзину</a>
+	<div class="mx-5" id="addToCart">
+		<form action="/addToCart" method="GET">
+			<div class="form-group">
+				<label for="count">Количество:</label>
+				<input type="number" class="form-control" id="count" name="count" value="1" required>
+				<input type="hidden" name="productId" value="{{ request.args.get('productId') }}">
+			</div>
+			<br><button type="submit" class="btn btn-danger">Добавить в корзину</button>
+		</form>
 	</div>
+
+    
 
     {% endblock %}

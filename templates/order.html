@@ -5,25 +5,34 @@
 {% endblock %}
 
 {% block body %}
-
-<body >
+<body>
     <h1 class="text-center mx-auto" style="text-decoration: none;">Спасибо за ваш заказ!</h1>
     <p class="text-center mx-auto" style="text-decoration: none;">Ваш номер заказа: {{ orderID }}</p>
     <h2 class="mx-5">Содержимое вашей корзины:</h2>
-    <ul class="mx-5">
-        {% for product in products %}
-        
-        <li>{{ product[1] }} - {{ product[2] }} рублей</li>
-        {% endfor %}
-    </ul>
-    <p class="mx-5">Общая сумма: {{ totalPrice }} рублей</p>
+    <table class="mx-5">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Цена за единицу</th>
+                <th>Количество</th>
+                <th>Общая цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product[1] }}</td>
+                <td>{{ product[2] }} руб.</td>
+                <td>{{ product[4] }}</td>
+                <td>{{ product[2] * product[4] }} руб.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="mx-5">Общая сумма: {{ totalPrice }} руб.</p>
 
-        <input type="hidden" name="orderID" value="{{ orderID }}">
-        <button class='btn btn-danger mx-5' type="submit">Оплатить заказ</button>
-        <a class="text-center mx-auto" href="{{ url_for('homepage') }}"> Вернуться на главную страницу</a>
-
-    
+    <input type="hidden" name="orderID" value="{{ orderID }}">
+    <button class='btn btn-danger mx-5' type="submit">Оплатить заказ</button>
+    <a class="text-center mx-auto" href="{{ url_for('homepage') }}">Вернуться на главную страницу</a>
 </body>
-
-
 {% endblock %}

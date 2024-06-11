@@ -22,11 +22,13 @@
             <tr>
                 <td>{{ order.orderID }}</td>
                 <td>{{ order.orderDate }}</td>
-                <td>{{ order.totalPrice }}</td>
+                <td>{{ order.totalPrice }} руб.</td>
                 <td>
                     <ul>
                         {% for product in order.products %}
-                        <li>{{ product.name }} ({{ product.price }} руб.)</li>
+                        <li>
+                            {{ product.name }} - {{ product.price }} руб. x {{ product.count }} шт. = {{ product.price * product.count}} руб.
+                        </li>
                         {% endfor %}
                     </ul>
                 </td>

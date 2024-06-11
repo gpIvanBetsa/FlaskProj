@@ -357,12 +357,13 @@ def addToCart():
         return redirect(url_for('loginForm'))
     else:
         productId = int(request.args.get('productId'))
+        count = int(request.args.get('count'))
         with sqlite3.connect('database.db') as conn:
             cur = conn.cursor()
             cur.execute("SELECT userId FROM users WHERE email = ?", (session['email'], ))
             userId = cur.fetchone()[0]
             try:
-                cur.execute("INSERT INTO cart (userId, productId) VALUES (?, ?)", (userId, productId))
+                cur.execute("INSERT INTO cart (userId, productId, count) VALUES (?, ?, ?)", (userId, productId, count))
                 conn.commit()
                 msg = "Успешно добавлено"
             except:
@@ -370,6 +371,7 @@ def addToCart():
                 msg = "Обнаружена ошибка добавления"
         conn.close()
         print(msg)
+        print(count)
         return redirect(url_for('homepage'))
 
 @app.route("/cart")
@@ -382,15 +384,26 @@ def cart():
         cur = conn.cursor()
         cur.execute("SELECT userId FROM users WHERE email = ?", (email, ))
         userId = cur.fetchone()[0]
-        cur.execute("SELECT products.productId, products.name, products.price, products.image FROM products, cart WHERE products.productId = cart.productId AND cart.userId = ?", (userId, ))
+        cur.execute("""SELECT products.productId, products.name, products.price, products.image, cart.count FROM products, cart WHERE products.productId = cart.productId AND cart.userId = ?""", (userId, ))
         products = cur.fetchall()
         cur.execute('SELECT categoryId, name FROM categories')
         categoryData = cur.fetchall()
+    
     totalPrice = 0
     for row in products:
-        totalPrice += row[2]
+        totalPrice += row[2] * row[4]  # Умножаем цену на количество
+    
     hasProducts = len(products) > 0
-    return render_template("cart.html", products = products, totalPrice=totalPrice, loggedIn=loggedIn, firstName=firstName, cartItems=cartItems, categoryData=categoryData, hasProducts=hasProducts)
+    return render_template(
+        "cart.html", 
+        products=products, 
+        totalPrice=totalPrice, 
+        loggedIn=loggedIn, 
+        firstName=firstName, 
+        cartItems=cartItems, 
+        categoryData=categoryData, 
+        hasProducts=hasProducts
+    )
 
 @app.route("/removeFromCart")
 def removeFromCart():
@@ -435,16 +448,20 @@ def order():
         cur.execute("SELECT userId FROM users WHERE email = ?", (email, ))
         userId = cur.fetchone()[0]
         
-        cur.execute("SELECT products.productId, products.name, products.price, products.image FROM products, cart WHERE products.productId = cart.productId AND cart.userId = ?", (userId, ))
+        cur.execute("""
+            SELECT products.productId, products.name, products.price, products.image, cart.count 
+            FROM products, cart 
+            WHERE products.productId = cart.productId AND cart.userId = ?
+        """, (userId, ))
         products = cur.fetchall()
 
         totalPrice = 0
         for row in products:
-            totalPrice += row[2]
+            totalPrice += row[2] * row[4]
         cur.execute("INSERT INTO orders (orderID, userId, totalPrice, deliveryMethod, orderDate) VALUES (?, ?, ?, ?, ?)", (orderID, userId, totalPrice, deliveryMethod, orderDate))
         
         for product in products:
-            cur.execute("INSERT INTO order_items (orderID, productId) VALUES (?, ?)", (orderID, product[0]))
+            cur.execute("INSERT INTO order_items (orderID, productId, count) VALUES (?, ?, ?)", (orderID, product[0], product[4]))
             # Очистка корзины после оформления заказа
             cur.execute("DELETE FROM cart WHERE userId = ?", (userId,))   
 
@@ -472,9 +489,9 @@ def user_orders():
         order_list = []
         for order in orders:
             orderID, orderDate, totalPrice, deliveryMethod = order
-            cur.execute("SELECT products.name, products.price FROM products, order_items WHERE products.productId = order_items.productId AND order_items.orderID = ?", (orderID,))
+            cur.execute("SELECT products.name, products.price, order_items.count FROM products, order_items WHERE products.productId = order_items.productId AND order_items.orderID = ?", (orderID,))
             products = cur.fetchall()
-            product_list = [{'name': product[0], 'price': product[1]} for product in products]
+            product_list = [{'name': product[0], 'price': product[1], 'count': product[2]} for product in products]
             order_list.append({
                 'orderID': orderID,
                 'orderDate': orderDate,
