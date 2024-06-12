@@ -1,6 +1,7 @@
 from flask import *
 import sqlite3, hashlib, os
 from werkzeug.utils import secure_filename
+from werkzeug.security import check_password_hash
 
 import random
 from datetime import datetime
@@ -48,17 +49,34 @@ def loginForm():
     else:
         return render_template('login.html', error='')
 
-@app.route("/login", methods = ['POST', 'GET'])
+@app.route("/login", methods=['POST', 'GET'])
 def login():
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
+        
+        if email == 'admin' and password == 'admin':
+            session['email'] = email
+            session['is_admin'] = True
+            return redirect(url_for('admin'))
+        
+        # Проверка обычного пользователя
         if is_valid(email, password):
             session['email'] = email
+            session['is_admin'] = False  
             return redirect(url_for('homepage'))
         else:
             error = 'Неверное имя пользователя или пароль'
             return render_template('login.html', error=error)
+    
+    return render_template('login.html')
+
+@app.route("/admin")
+def admin():
+    if 'email' not in session or not session.get('is_admin'):
+        return redirect(url_for('loginForm'))
+    
+    return render_template("admin.html")
         
 
 @app.route("/register", methods = ['GET', 'POST'])
@@ -428,6 +446,37 @@ def removeFromCart():
 
 
 ###orders###
+@app.route("/manage_orders", methods=['GET', 'POST'])
+def manage_orders():
+    if 'is_admin' not in session or not session['is_admin']:
+        return redirect(url_for('login'))
+    
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        
+        # Получаем все заказы
+        cur.execute("""
+            SELECT orders.orderID, orders.orderDate, orders.totalPrice, orders.deliveryMethod, orders.status, users.email 
+            FROM orders 
+            JOIN users ON orders.userId = users.userId
+        """)
+        orders = cur.fetchall()
+        
+        # Получаем все категории
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+        
+        if request.method == 'POST':
+            orderID = request.form['orderID']
+            status = request.form['status']
+            cur.execute("UPDATE orders SET status = ? WHERE orderID = ?", (status, orderID))
+            conn.commit()
+            return redirect(url_for('manage_orders'))
+    
+    return render_template("manage_orders.html", orders=orders, categoryData=categoryData)
+
+
+
 @app.route("/order")
 def order():
     if 'email' not in session:
@@ -483,20 +532,21 @@ def user_orders():
         categoryData = cur.fetchall()
         cur.execute("SELECT userId FROM users WHERE email = ?", (email,))
         userId = cur.fetchone()[0]
-        cur.execute("SELECT orderID, orderDate, totalPrice, deliveryMethod FROM orders WHERE userId = ?", (userId,))
+        cur.execute("SELECT orderID, orderDate, totalPrice, deliveryMethod, status FROM orders WHERE userId = ?", (userId,))
         orders = cur.fetchall()
 
         order_list = []
         for order in orders:
-            orderID, orderDate, totalPrice, deliveryMethod = order
-            cur.execute("SELECT products.name, products.price, order_items.count FROM products, order_items WHERE products.productId = order_items.productId AND order_items.orderID = ?", (orderID,))
+            orderID, orderDate, totalPrice, deliveryMethod, status = order
+            cur.execute("SELECT products.name, products.price FROM products, order_items WHERE products.productId = order_items.productId AND order_items.orderID = ?", (orderID,))
             products = cur.fetchall()
-            product_list = [{'name': product[0], 'price': product[1], 'count': product[2]} for product in products]
+            product_list = [{'name': product[0], 'price': product[1]} for product in products]
             order_list.append({
                 'orderID': orderID,
                 'orderDate': orderDate,
                 'totalPrice': totalPrice,
                 'deliveryMethod': deliveryMethod,
+                'status': status,
                 'products': product_list
             })
 

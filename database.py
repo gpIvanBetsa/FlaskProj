@@ -65,6 +65,5 @@ conn.execute('''CREATE TABLE IF NOT EXISTS categories
 
 
 
-
 conn.commit()
 conn.close()

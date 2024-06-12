@@ -1,33 +1,42 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/style.css') }}">
+    <script src="https://kit.fontawesome.com/80ea271474.js" crossorigin="anonymous"></script>
+    <script src="{{url_for('static', filename='js/validate.js')}}"></script>
+    <script src="{{url_for('static', filename='js/validate2.js')}}"></script>
+    <link type="Image/x-icon" href="{{ url_for('static', filename='/img/mini_logo.svg') }}" rel="icon">
+    <title>Администратор</title>
+</head>
 
-{% block title %}
-<title>Магазин МУИВ</title>
-{% endblock %}
 
-{% block body %}
-<h1 class="text-center py-2">Удалить товар</h1>
-<table>
-	{% for i in range(6) %}
-	<tr class="text-center">
-		{% for row in data %}
-		<td >
-			<a style="text-decoration: none;" href="/removeItem?productId={{row[0]}}" >
-			
-            {% if i == 5 %}
-			<div class="card mb-4 py-3 mx-5">
-			
-                <img src="{{ url_for('static', filename='uploads/' + row[i]) }}" id="itemImage" />
-			</div>
-			</a>
-            <a>
-            {% else %}
-                {{row[i]}}
-            {% endif %}
-            </a>
-		</td>
-		{% endfor %}
-	</tr>
-	{% endfor %}
-</table>
 
-{% endblock %}
+<title>Удалить товар - Магазин МУИВ</title>
+<body class="py-5 my-5"></body>
+<div class="container">
+    <h1 class="text-center py-4">Удалить товар</h1>
+	<br><a href="{{ url_for('admin') }}">Панель администратора</a>
+    <div class="row">
+        {% for row in data %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="{{ url_for('static', filename='uploads/' + row[5]) }}" class="card-img-top" alt="{{ row[1] }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ row[1] }}</h5>
+                    <p class="card-text">Цена: {{ row[2] }} руб.</p>
+                    <a href="/removeItem?productId={{ row[0] }}" class="btn btn-danger">Удалить</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
