@@ -61,7 +61,12 @@ conn.execute('''CREATE TABLE IF NOT EXISTS categories
 		)''')
 
 
+#Для users был добавлен столбец is_admin
 
+#Для order были добавлены status и deliveryMethod
+
+#Для cart были добавлены count
+#Для user_orders были добавлены count
 
 
 

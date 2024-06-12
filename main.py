@@ -489,7 +489,7 @@ def order():
         return redirect(url_for('cart')) 
 
     orderID = random.randint(100000, 999999)
-    deliveryMethod = request.form.get('deliveryMethod')  # Получение данных из формы
+    deliveryMethod = request.form.get('deliveryMethod') 
     orderDate = datetime.now().strftime('%Y-%m-%d')
 
     with sqlite3.connect('database.db') as conn:
@@ -508,7 +508,7 @@ def order():
         cur.execute("INSERT INTO orders (orderID, userId, totalPrice, deliveryMethod, orderDate, status) VALUES (?, ?, ?, ?, ?, ?)", (orderID, userId, totalPrice, deliveryMethod, orderDate, 'Обрабатывается'))
 
         for product in products:
-            cur.execute("INSERT INTO order_items (orderID, productId, count) VALUES (?, ?, ?)", (orderID, product[0], product[4]))  # Добавление количества
+            cur.execute("INSERT INTO order_items (orderID, productId, count) VALUES (?, ?, ?)", (orderID, product[0], product[4])) 
             cur.execute("DELETE FROM cart WHERE userId = ? AND productId = ?", (userId, product[0]))  # Очистка корзины после оформления заказа
 
         conn.commit()
