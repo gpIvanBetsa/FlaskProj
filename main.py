@@ -477,45 +477,42 @@ def manage_orders():
 
 
 
-@app.route("/order")
+@app.route("/order", methods=['POST'])
 def order():
     if 'email' not in session:
         return redirect(url_for('loginForm'))
-    
+
     loggedIn, firstName, cartItems = getLoginDetails()
     email = session['email']
     if cartItems == 0:
         flash('Ваша корзина пуста. Невозможно создать заказ без товаров.')
         return redirect(url_for('cart')) 
+
     orderID = random.randint(100000, 999999)
-    deliveryMethod = request.form.get('deliveryMethod')
+    deliveryMethod = request.form.get('deliveryMethod')  # Получение данных из формы
     orderDate = datetime.now().strftime('%Y-%m-%d')
+
     with sqlite3.connect('database.db') as conn:
         cur = conn.cursor()
         cur.execute('SELECT categoryId, name FROM categories')
         categoryData = cur.fetchall()
-        cur.execute("SELECT userId FROM users WHERE email = ?", (email, ))
+        cur.execute("SELECT userId FROM users WHERE email = ?", (email,))
         userId = cur.fetchone()[0]
         
-        cur.execute("""
-            SELECT products.productId, products.name, products.price, products.image, cart.count 
-            FROM products, cart 
-            WHERE products.productId = cart.productId AND cart.userId = ?
-        """, (userId, ))
+        cur.execute("SELECT products.productId, products.name, products.price, products.image, cart.count FROM products, cart WHERE products.productId = cart.productId AND cart.userId = ?", (userId,))
         products = cur.fetchall()
 
         totalPrice = 0
         for row in products:
-            totalPrice += row[2] * row[4]
-        cur.execute("INSERT INTO orders (orderID, userId, totalPrice, deliveryMethod, orderDate) VALUES (?, ?, ?, ?, ?)", (orderID, userId, totalPrice, deliveryMethod, orderDate))
-        
+            totalPrice += row[2] * row[4]  # Умножение на количество
+        cur.execute("INSERT INTO orders (orderID, userId, totalPrice, deliveryMethod, orderDate, status) VALUES (?, ?, ?, ?, ?, ?)", (orderID, userId, totalPrice, deliveryMethod, orderDate, 'Обрабатывается'))
+
         for product in products:
-            cur.execute("INSERT INTO order_items (orderID, productId, count) VALUES (?, ?, ?)", (orderID, product[0], product[4]))
-            # Очистка корзины после оформления заказа
-            cur.execute("DELETE FROM cart WHERE userId = ?", (userId,))   
+            cur.execute("INSERT INTO order_items (orderID, productId, count) VALUES (?, ?, ?)", (orderID, product[0], product[4]))  # Добавление количества
+            cur.execute("DELETE FROM cart WHERE userId = ? AND productId = ?", (userId, product[0]))  # Очистка корзины после оформления заказа
 
         conn.commit()
-    
+
     return render_template("order.html", orderID=orderID, products=products, totalPrice=totalPrice, loggedIn=loggedIn, firstName=firstName, cartItems=cartItems, categoryData=categoryData)
 
 @app.route("/user_orders")

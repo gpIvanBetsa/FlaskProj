@@ -21,38 +21,40 @@
 <div id="cartItems">
     <h1 style="text-align: center;">Корзина</h1>
     {% if hasProducts %}
-    <table>
-        <thead>
-            <tr>
-                <th>Изображение</th>
-                <th>Навзвание</th>
-                <th>Цена</th>
-                <th>Количество</th>
-                <th>Удалить</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for product in products %}
-            <tr>
-                <td><img src="{{ url_for('static', filename='uploads/' + product[3]) }}" alt="{{ product[1] }}" width="100"></td>
-                <td>{{ product[1] }}</td>
-                <td>{{ product[2] }} руб.</td>
-                <td>{{ product[4] }}</td>
-                <td><a href="{{ url_for('removeFromCart', productId=product[0]) }}">Удалить</a></td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <h3 class="mx-5">Итого: {{ totalPrice }} руб.</h3>
-    <div class="form-group mx-5">
-        <lable for="deliveryMethod">Способ доставки:</lable>
-        <select class="form-control-sm" id="deliveryMethod" name="deliveryMethod" required>
-            <option value="pickup">Самовывоз</option>
-            <option value="courier">Доставка курьером</option>
-        </select>
-    </div>
+    <form method="POST" action="{{ url_for('order') }}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Изображение</th>
+                    <th>Название</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Удалить</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td><img src="{{ url_for('static', filename='uploads/' + product[3]) }}" alt="{{ product[1] }}" width="100"></td>
+                    <td>{{ product[1] }}</td>
+                    <td>{{ product[2] }} руб.</td>
+                    <td>{{ product[4] }}</td>
+                    <td><a href="{{ url_for('removeFromCart', productId=product[0]) }}">Удалить</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3 class="mx-5">Итого: {{ totalPrice }} руб.</h3>
+        <div class="form-group mx-5">
+            <label for="deliveryMethod">Способ доставки:</label>
+            <select class="form-control-sm" id="deliveryMethod" name="deliveryMethod" required>
+                <option value="самовывоз">Самовывоз</option>
+                <option value="курьер">Доставка курьером</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary mx-5">Оформить заказ</button>
+    </form>
     {% endif %}
 </div>
-<a class="mx-5" href="{{ url_for('order') }}">Оформить заказ</a>
 
 {% endblock %}
