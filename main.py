@@ -283,7 +283,7 @@ def addItem():
         stock = int(request.form['stock'])
         categoryId = int(request.form['category'])
 
-        #Uploading image procedure
+
         image = request.files['image']
         if image and allowed_file(image.filename):
             filename = secure_filename(image.filename)
@@ -325,10 +325,10 @@ def removeItem():
             cur = conn.cursor()
             cur.execute('DELETE FROM products WHERE productID = ?', (productId, ))
             conn.commit()
-            msg = "Deleted successsfully"
+            msg = "Успешное удаление"
         except:
             conn.rollback()
-            msg = "Error occured"
+            msg = "Ошибка удаления"
     conn.close()
     print(msg)
     return redirect(url_for('remove'))
@@ -351,19 +351,18 @@ def productPreview():
 
 @app.route("/categories")
 def displayCategory():
-        loggedIn, firsName, cartItems  = getLoginDetails()
-        categoryId = request.args.get("categoryId")
-        with sqlite3.connect('database.db') as conn:
-            cur = conn.cursor()
-            cur.execute("SELECT products.productId, products.name, products.price, products.image, categories.name FROM products, categories WHERE products.categoryId = categories.categoryId AND categories.categoryId = ?", (categoryId, ))
-            data = cur.fetchall()
-            cur.execute('SELECT categoryId, name FROM categories')
-            categoryData = cur.fetchall()
-            categoryName=data[0][4]
-        conn.close()
-        data = parse(data)
-        return render_template('categories.html', data=data, categoryName=categoryName, categoryData=categoryData, loggedIn=loggedIn, firsName=firsName, cartItems=cartItems )
-
+    loggedIn, firsName, cartItems  = getLoginDetails()
+    categoryId = request.args.get("categoryId")
+    with sqlite3.connect('database.db') as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT products.productId, products.name, products.price, products.image, categories.name FROM products, categories WHERE products.categoryId = categories.categoryId AND categories.categoryId = ?", (categoryId, ))
+        data = cur.fetchall()
+        cur.execute('SELECT categoryId, name FROM categories')
+        categoryData = cur.fetchall()
+        categoryName = data[0][4] if data else 'Категория'
+    conn.close()
+    data = parse(data)
+    return render_template('categories.html', data=data, categoryName=categoryName, categoryData=categoryData, loggedIn=loggedIn, firsName=firsName, cartItems=cartItems)
 
 
 

@@ -6,46 +6,43 @@
 
 {% block body %}
 
-
 <div>
-	<h1 class="text-center my-5">{{categoryName}}</h1>
+    <h1 class="text-center my-5">{{ categoryName }}</h1>
+    
+    {% if data %}
     <div class='row row-cols-lg-4 row-cols-2'>
         {% for itemData in data %}
-		<tr class="col" id="productName">
-			{% for row in itemData %}
-			<td>
-				<div  class="card shadow-lg mb-4 py-3 mx-auto" style="width: 22rem;  border: 1;" >
-                    <h5 class="card-title mx-auto">{{row[1]}}</h5>
-                    <br><img class="mx-auto py-1" src="{{ url_for('static', filename='uploads/' + row[3])}}" id="itemImage"/>
-                    <h5 class="card-text py-2 px-2">{{row[2]}} руб.</h5>
-					<div class="card-title">
-						<a type="button mx-auto" class="btn btn-primary" href="/productPreview?productId={{row[0]}}">Подробнее</a>
-					</div>
-					
-					
-				</div>
-			</td>
-			{% endfor %}
-		</tr>
-		<tr id="productImage">
-			{% for row in itemData %}
-			<td>
-				
-					
-			</td>
-			{% endfor %}
-		</tr>
-		<tr id="productPrice">
-			{% for row in itemData %}
-			<td>
-
-			</td>
-			{% endfor %}
-		</tr>
-	{% endfor %}
+        <tr class="col" id="productName">
+            {% for row in itemData %}
+            <td>
+                <div class="card shadow-lg mb-4 py-3 mx-auto" style="width: 22rem; border: 1;">
+                    <h5 class="card-title mx-auto">{{ row[1] }}</h5>
+                    <br><img class="mx-auto py-1" src="{{ url_for('static', filename='uploads/' + row[3]) }}" id="itemImage"/>
+                    <h5 class="card-text py-2 px-2">{{ row[2] }} руб.</h5>
+                    <div class="card-title">
+                        <a type="button" class="btn btn-primary mx-auto" href="/productPreview?productId={{ row[0] }}">Подробнее</a>
+                    </div>
+                </div>
+            </td>
+            {% endfor %}
+        </tr>
+        <tr id="productImage">
+            {% for row in itemData %}
+            <td></td>
+            {% endfor %}
+        </tr>
+        <tr id="productPrice">
+            {% for row in itemData %}
+            <td></td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
     </div>
-	
-
-
+    {% else %}
+    <div class="text-center my-5">
+        <h4>В этой категории пока нет товара.</h4>
+    </div>
+    {% endif %}
+</div>
 
 {% endblock %}
